@@ -170,3 +170,11 @@ def test_cors_e_openapi(cliente: TestClient) -> None:
     assert resposta.headers["access-control-allow-origin"] == "*"
     esquemas = cliente.get("/openapi.json").json()["components"]["schemas"]
     assert esquemas["PedidoColeta"]["properties"]["fonte"]["examples"] == ["livros"]
+
+
+def test_painel(cliente: TestClient) -> None:
+    assert cliente.get("/", follow_redirects=False).headers["location"] == "/painel/"
+    pagina = cliente.get("/painel/")
+    assert pagina.status_code == 200
+    assert "chart.umd.min.js" in pagina.text
+    assert cliente.get("/painel/painel.js").status_code == 200

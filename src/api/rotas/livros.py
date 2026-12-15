@@ -17,6 +17,9 @@ COLUNAS = {"titulo": Livro.titulo, "preco": Livro.preco_atual, "avaliacao": Livr
 @router.get("")
 def listar_livros(
     sessao: Sessao,
+    busca: Annotated[
+        str | None, Query(description="Parte do título, sem diferenciar caixa")
+    ] = None,
     categoria: str | None = None,
     preco_min: Annotated[Decimal | None, Query(ge=0)] = None,
     preco_max: Annotated[Decimal | None, Query(ge=0)] = None,
@@ -26,6 +29,8 @@ def listar_livros(
     por_pagina: Annotated[int, Query(ge=1, le=100)] = 20,
 ) -> Pagina[LivroSaida]:
     filtros = []
+    if busca is not None:
+        filtros.append(Livro.titulo.icontains(busca, autoescape=True))
     if categoria is not None:
         filtros.append(Livro.categoria == categoria)
     if preco_min is not None:

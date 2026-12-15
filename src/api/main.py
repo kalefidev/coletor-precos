@@ -1,10 +1,12 @@
 from collections.abc import Awaitable, Callable, Mapping
+from pathlib import Path
 
 from fastapi import FastAPI, Request, Response
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException
 
 from api.esquemas import Erro
@@ -51,3 +53,9 @@ async def limitar_taxa(
 
 for modulo in (saude, livros, precos, citacoes, coletas):
     app.include_router(modulo.router)
+app.mount("/painel", StaticFiles(directory=Path(__file__).parent / "painel", html=True), "painel")
+
+
+@app.get("/", include_in_schema=False)
+def inicio() -> RedirectResponse:
+    return RedirectResponse("/painel/")
