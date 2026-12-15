@@ -1,8 +1,15 @@
 """Helpers de parse compartilhados pelos coletores."""
 
+from collections.abc import Awaitable, Callable
 from urllib.parse import urljoin
 
 from selectolax.lexbor import LexborHTMLParser, LexborNode
+
+Baixar = Callable[[str], Awaitable[str]]
+"""Recebe uma URL e devolve o HTML (navegador real ou falso nos testes)."""
+
+Item = dict[str, object] | Exception
+"""O que um coletor entrega: dados brutos de um item ou o erro que impediu lê-lo."""
 
 
 def texto(no: LexborHTMLParser | LexborNode, seletor: str) -> str:

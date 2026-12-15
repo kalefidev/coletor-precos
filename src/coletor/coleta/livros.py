@@ -1,12 +1,28 @@
 """books.toscrape.com: lista paginada de livros e página de detalhe de cada um."""
 
+from collections.abc import AsyncIterator
 from decimal import Decimal
 
 from selectolax.lexbor import LexborHTMLParser
 
-from coletor.coleta import link, proxima_pagina, texto
+from coletor.coleta import Baixar, Item, link, proxima_pagina, texto
 
+URL_BASE = "https://books.toscrape.com/"
 ESTRELAS = {"One": 1, "Two": 2, "Three": 3, "Four": 4, "Five": 5}
+
+
+async def coletar(baixar: Baixar, limite_paginas: int) -> AsyncIterator[Item]:
+    url: str | None = URL_BASE + "catalogue/page-1.html"
+    for _ in range(limite_paginas):
+        if url is None:
+            return
+        links, url = parse_lista(await baixar(url), url)
+        for url_livro in links:
+            try:
+                item: Item = {**parse_detalhe(await baixar(url_livro)), "url": url_livro}
+            except Exception as erro:  # um livro ruim não derruba a coleta
+                item = erro
+            yield item
 
 
 def parse_lista(html: str, url: str) -> tuple[list[str], str | None]:
