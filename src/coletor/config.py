@@ -7,6 +7,8 @@ class Config(BaseSettings):
     database_url: str = "postgresql+psycopg://coletor:coletor@localhost:5432/coletor"
     test_database_url: str = "postgresql+psycopg://coletor:coletor@localhost:5432/coletor_teste"
     pausa_segundos: float = 1.0
+    api_key: str = ""
+    limite_por_minuto: int = 60
 
 
 config = Config()

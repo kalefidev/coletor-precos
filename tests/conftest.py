@@ -8,6 +8,7 @@ from sqlalchemy import Engine, create_engine
 from sqlalchemy.orm import Session
 
 from api.main import app
+from api.seguranca import limite
 from coletor.config import config
 from coletor.db import get_sessao
 
@@ -35,6 +36,7 @@ def sessao(engine: Engine) -> Iterator[Session]:
 
 @pytest.fixture
 def cliente(sessao: Session) -> Iterator[TestClient]:
+    limite.zerar()
     app.dependency_overrides[get_sessao] = lambda: sessao
     with TestClient(app) as c:
         yield c
