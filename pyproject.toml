@@ -26,6 +26,9 @@ line-length = 100
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
 
+[tool.ruff.lint.isort]
+known-third-party = ["alembic"]
+
 [tool.mypy]
 strict = true
 plugins = ["pydantic.mypy"]
@@ -37,7 +40,7 @@ addopts = "-m 'not online'"
 
 [dependency-groups]
 dev = [
-    "httpx>=0.29.0",
+    "httpx2>=2.18.1",
     "mypy>=2.4.1",
     "pytest>=9.2.0",
     "ruff>=0.17.7",
