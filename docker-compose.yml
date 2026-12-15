@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: coletor
+      POSTGRES_PASSWORD: coletor
+      POSTGRES_DB: coletor
+    ports:
+      - "5432:5432"
+    volumes:
+      - dados:/var/lib/postgresql/data
+      - ./scripts/cria-banco-teste.sql:/docker-entrypoint-initdb.d/cria-banco-teste.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U coletor"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  dados:
