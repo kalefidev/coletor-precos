@@ -16,3 +16,4 @@ prompts/
 
 .vercel
 .env*
+!.env.example
