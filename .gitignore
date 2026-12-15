@@ -13,3 +13,6 @@ GEMINI.md
 .claude/
 planos/
 prompts/
+
+.vercel
+.env*

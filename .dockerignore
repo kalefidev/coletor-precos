@@ -1,0 +1,13 @@
+.git
+.github
+.venv
+.env
+.vercel
+**/__pycache__
+.mypy_cache
+.pytest_cache
+.ruff_cache
+tests
+Dockerfile
+docker-compose.yml
+app.py
