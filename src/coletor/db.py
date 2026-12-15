@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from coletor.config import config
 
-engine = create_engine(config.database_url)
+engine = create_engine(config.database_url, pool_pre_ping=True)  # Neon fecha conexões ociosas
 SessaoLocal = sessionmaker(engine)
 
 

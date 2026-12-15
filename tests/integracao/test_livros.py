@@ -67,6 +67,12 @@ def test_filtros_e_ordem(cliente: TestClient, livros: list[Livro]) -> None:
     corpo = cliente.get("/livros", params={"avaliacao_min": 4, "ordem": "-avaliacao"}).json()
     assert corpo["total"] == 2
 
+    corpo = cliente.get("/livros", params={"busca": "SHA"}).json()
+    assert [livro["titulo"] for livro in corpo["itens"]] == [
+        "Shakespeare's Sonnets",
+        "Sharp Objects",
+    ]
+
 
 @pytest.mark.parametrize(
     "params", [{"por_pagina": 0}, {"por_pagina": 101}, {"ordem": "url"}, {"avaliacao_min": 6}]

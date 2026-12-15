@@ -128,18 +128,21 @@ wheels = [
 name = "coletor-precos"
 version = "0.1.0"
 source = { editable = "." }
+default-groups = ["coleta", "dev"]
 dependencies = [
     { name = "alembic" },
     { name = "fastapi" },
-    { name = "playwright" },
     { name = "psycopg", extra = ["binary"] },
     { name = "pydantic-settings" },
-    { name = "selectolax" },
     { name = "sqlalchemy" },
     { name = "uvicorn" },
 ]
 
 [package.dev-dependencies]
+coleta = [
+    { name = "playwright" },
+    { name = "selectolax" },
+]
 dev = [
     { name = "httpx2" },
     { name = "mypy" },
@@ -151,15 +154,17 @@ dev = [
 requires-dist = [
     { name = "alembic", specifier = ">=1.20.1" },
     { name = "fastapi", specifier = ">=0.168.1" },
-    { name = "playwright", specifier = ">=1.66.0" },
     { name = "psycopg", extras = ["binary"], specifier = ">=3.3.10" },
     { name = "pydantic-settings", specifier = ">=2.16.4" },
-    { name = "selectolax", specifier = ">=1.0.2" },
     { name = "sqlalchemy", specifier = ">=2.1.10" },
     { name = "uvicorn", specifier = ">=0.57.0" },
 ]
 
 [package.metadata.requires-dev]
+coleta = [
+    { name = "playwright", specifier = ">=1.66.0" },
+    { name = "selectolax", specifier = ">=1.0.2" },
+]
 dev = [
     { name = "httpx2", specifier = ">=2.18.1" },
     { name = "mypy", specifier = ">=2.4.1" },

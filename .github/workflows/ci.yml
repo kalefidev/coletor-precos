@@ -32,3 +32,12 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run mypy src tests
       - run: uv run pytest -q
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build --target api -t coletor-api .
+      - run: docker build --target coletor -t coletor-coleta .
+      - run: docker run --rm coletor-api python -c "import api.main"
+      - run: docker run --rm coletor-coleta --help
