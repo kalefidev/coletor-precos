@@ -7,11 +7,16 @@ requires-python = ">=3.12"
 dependencies = [
     "alembic>=1.20.1",
     "fastapi>=0.168.1",
+    "playwright>=1.66.0",
     "psycopg[binary]>=3.3.10",
     "pydantic-settings>=2.16.4",
+    "selectolax>=1.0.2",
     "sqlalchemy>=2.1.10",
     "uvicorn>=0.57.0",
 ]
+
+[project.scripts]
+coletor = "coletor.cli:main"
 
 [build-system]
 requires = ["hatchling"]

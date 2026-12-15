@@ -6,6 +6,7 @@ class Config(BaseSettings):
 
     database_url: str = "postgresql+psycopg://coletor:coletor@localhost:5432/coletor"
     test_database_url: str = "postgresql+psycopg://coletor:coletor@localhost:5432/coletor_teste"
+    pausa_segundos: float = 1.0
 
 
 config = Config()
